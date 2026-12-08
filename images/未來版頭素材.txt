@@ -1,6 +1,0 @@
-未來新頁版頭預留素材，請勿因目前網頁未引用而刪除。
-參考圖：index_desk3_01.jpg
-禮物：icon-gift.png（原粗線版）
-導盲犬：guide-dog-only.png（原獨立版）、guide-dog-icon.png（加粗圖示版，供比較）
-人物：people-only-v2.png
-現行卡片使用 *-semibold.png，不受影響。
