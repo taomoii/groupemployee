@@ -80,9 +80,6 @@
 .header .navBar ul li:last-of-type:before{
   display: none;
 }
-.header.sType .header-logo-kgi img{
-  width: 130px;
-}
 .header.sType .header-logo-nextbank img{
   height: 24px;
 }

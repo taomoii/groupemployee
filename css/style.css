@@ -619,12 +619,6 @@ body:has(.select-modal.is-open) {
   max-width: 1000px;
 }
 
-.registration-note {
-  text-align: center;
-  font-weight: 400;
-  color: var(--blue);
-}
-
 .detail-link {
   background: #3666e9;
   text-decoration: none;
@@ -1099,7 +1093,6 @@ main > .notice > .container {
 }
 
 .registration-surround > .registration {
-  background: #f0f2f5;
   width: 100%;
   max-width: none;
   margin: 0;
@@ -1285,30 +1278,12 @@ main > .notice {
 }
 
 .fees .fee-grid .card-caption {
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.6;
   padding-bottom: 0;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   color: #2563eb;
-  margin-bottom: 16px;
   font-size: 20px;
-}
-
-.fees .fee-grid .zero-fee {
-  font-weight: 700;
-  gap: 7px;
-  margin: 0 0 7px;
-  line-height: 1.2;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  font-size: 20px;
-  color: #2563eb;
-}
-
-.zero-number {
-  line-height: 1;
-  font-weight: 800;
 }
 
 .registration-layout {
@@ -1447,33 +1422,13 @@ main > .notice {
   min-width: 0;
   min-height: 51px;
   padding: 9px 14px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.8;
   border-radius: 30px;
   margin-bottom: 0;
   box-sizing: border-box;
   margin-top: auto;
   font-size: 19px;
-}
-
-.fees .fee-grid .trust-pill {
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  display: block;
-  width: auto;
-  max-width: none;
-  min-height: 0;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  color: #475569;
-  font-weight: 400;
-  line-height: 1.6;
-  font-size: 18px;
 }
 
 .fees .fee-art {
@@ -1505,19 +1460,6 @@ main > .notice {
     padding-right: 12px;
     padding-left: 12px;
   }
-
-  .fees .fee-grid .zero-fee {
-    gap: 5px;
-    white-space: nowrap;
-  }
-
-  .fees .fee-grid .zero-fee > span:not(.zero-number) {
-    font-size: clamp(18px,2.2vw,22px);
-  }
-
-  .fees .fee-grid .zero-fee .zero-number {
-    font-size: 38px;
-  }
 }
 
 @media(max-width:767px) {
@@ -1528,11 +1470,6 @@ main > .notice {
 
   .fees .fee-grid .detail-link {
     margin-top: 6px;
-  }
-
-  .fees .fee-grid .trust-pill {
-    margin: 0;
-    padding: 0;
   }
 }
 
@@ -1550,11 +1487,6 @@ main > .notice {
   }
 }
 
-.fees .fee-grid .zero-number {
-  font-size: 44px;
-  color: #f59e0b;
-}
-
 @media(min-width:768px) and (max-width:1100px) {
   .fees .fee-grid h3 {
     font-size: clamp(14px,1.85vw,20px);
@@ -1568,14 +1500,6 @@ main > .notice {
 
   .fees .fee-grid .card-caption {
     font-size: 18px;
-  }
-
-  .fees .fee-grid .zero-fee {
-    font-size: 18px;
-  }
-
-  .fees .fee-grid .trust-pill {
-    font-size: 16px;
   }
 
   .fees .fee-grid .detail-link {
@@ -1603,10 +1527,6 @@ main > .notice {
   .qa-list-tit button {
     font-size: 18px;
   }
-}
-
-.fees .fee-grid .zero-fee > span:not(.zero-number) {
-  font-size: 24px;
 }
 
 a[data-it-link="trading-fees"]:not(.detail-link) {
@@ -1660,7 +1580,6 @@ a[data-it-link="trading-fees"]:not(.detail-link) {
     animation: none;
   }
 }
-
 
 @media(max-width:767px) {
   .notice-title { margin-bottom: 0; }
@@ -1807,4 +1726,71 @@ a[data-it-link="trading-fees"]:not(.detail-link) {
     width: 48px;
     height: 30px;
   }
+}
+
+/* Expanded benefits: three cards above, two centered below. */
+.fees .fee-grid--expanded {
+  grid-template-columns: repeat(6,minmax(0,1fr));
+}
+.fees .fee-grid--expanded > article {
+  grid-column: span 2;
+  min-width: 0;
+  padding: 24px 18px 30px;
+}
+.fees .fee-grid--expanded > article:nth-child(4) { grid-column: 2 / span 2; }
+.fees .fee-grid--expanded > article:nth-child(5) { grid-column: 4 / span 2; }
+.fees .fee-grid--expanded h3,
+.fees .fee-grid--expanded article:first-child h3 {
+  font-size: 22px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 66px;
+  margin-bottom: 12px;
+}
+.fees .fee-grid--expanded > article:nth-child(-n+2),
+.fees .fee-grid--expanded > article:last-child {
+  justify-content: center;
+}
+.fees .fee-grid--expanded > article:nth-child(2) .fee-art img {
+  width: 153px;
+  height: 123px;
+}
+.fees .fee-grid--expanded .fee-card-copy {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fees .fee-grid--expanded .fee-card-copy .card-caption {
+  margin-bottom: 0;
+}
+/* Single-line titles in the first two cards need no reserved second line. */
+.fees .fee-grid--expanded > article:nth-child(-n+2) h3,
+.fees .fee-grid--expanded > article:last-child h3 {
+  min-height: 0;
+  margin-bottom: 10px;
+}
+.fees .fee-grid--expanded .card-caption {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+@media(min-width:768px) and (max-width:1000px) {
+  .fees .fee-grid--expanded { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .fees .fee-grid--expanded > article:nth-child(4) { grid-column: span 2; }
+  .fees .fee-grid--expanded > article:nth-child(5) { grid-column: 2 / span 2; }
+}
+@media(max-width:767px) {
+  .fees .fee-grid--expanded { grid-template-columns: minmax(0,1fr); }
+  .fees .fee-grid--expanded > article,
+  .fees .fee-grid--expanded > article:nth-child(4),
+  .fees .fee-grid--expanded > article:nth-child(5) { grid-column: auto; }
+  .fees .fee-grid--expanded h3,
+  .fees .fee-grid--expanded article:first-child h3 { min-height: 0; }
+}
+
+/* Registration is available on phones; campaign notice is temporarily hidden. */
+.notice[hidden] { display: none; }
+@media(min-width:768px) {
+  .registration-surround { display: none; }
 }

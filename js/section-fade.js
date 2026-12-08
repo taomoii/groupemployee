@@ -4,13 +4,13 @@
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const targets = document.querySelectorAll(
-    '.fees-copy > h2, .fees-copy > .benefits-intro, .fees-copy > .registration-note, ' +
+    '.fees-copy > h2, .fees-copy > .benefits-intro, ' +
     '.fees .fee-grid > article, ' +
     '.registration-surround > .registration, ' +
     '.description > .container, .qa > .container, .notice > .container'
   );
   const delays = new Map();
-  document.querySelectorAll('.fees-copy > h2, .fees-copy > .benefits-intro, .fees-copy > .registration-note')
+  document.querySelectorAll('.fees-copy > h2, .fees-copy > .benefits-intro')
     .forEach((node, index) => delays.set(node, 120 + index * 120));
   document.querySelectorAll('.fees .fee-grid > article')
     .forEach((node, index) => delays.set(node, index * 240));
